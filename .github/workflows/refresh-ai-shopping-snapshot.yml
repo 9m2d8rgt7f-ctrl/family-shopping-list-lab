@@ -1,0 +1,39 @@
+name: Refresh AI shopping snapshot
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Fetch current shopping list from Supabase
+        env:
+          SHOPPING_LIST_URL: https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/ai-shopping-list?list=035d1943-3697-4446-a2f7-92006dff1cbe
+        run: |
+          set -euo pipefail
+          mkdir -p ai-data
+          curl --fail --silent --show-error "$SHOPPING_LIST_URL" -o /tmp/shopping-list.json
+          jq -e '.read_only == true and (.items | type == "array") and .count == (.items | length)' /tmp/shopping-list.json >/dev/null
+          jq --arg source_url "$SHOPPING_LIST_URL" --arg fetched_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '. + {source: "Supabase ai-shopping-list Edge Function", source_url: $source_url, fetched_at: $fetched_at}' /tmp/shopping-list.json > ai-data/shopping-list.json
+
+      - name: Commit updated snapshot
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai-data/shopping-list.json
+          if git diff --cached --quiet; then
+            echo "No shopping-list changes."
+            exit 0
+          fi
+          git commit -m "Refresh AI shopping list snapshot"
+          git push
