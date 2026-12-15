@@ -1,2 +1,5 @@
 [functions.ai-shopping-list]
 verify_jwt = false
+
+[functions.ai-todo-list]
+verify_jwt = false
