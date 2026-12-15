@@ -1,0 +1,84 @@
+// Read-only endpoint for the experimental family shopping list.
+// Deploy as a Supabase Edge Function named "ai-shopping-list".
+// Configure the function with JWT verification OFF.
+// Access is restricted by the existing random list UUID (the shared-list key).
+// This function never writes, updates, or deletes data.
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "content-type",
+  "Content-Type": "application/json; charset=utf-8",
+};
+
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
+
+  if (req.method !== "GET") {
+    return new Response(JSON.stringify({ error: "GET only" }), {
+      status: 405,
+      headers: corsHeaders,
+    });
+  }
+
+  const url = new URL(req.url);
+  const listId = url.searchParams.get("list");
+
+  // Require a UUID-shaped shared-list key. Do not accept arbitrary table filters.
+  const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (!listId || !uuidPattern.test(listId)) {
+    return new Response(JSON.stringify({
+      error: "A valid list parameter is required.",
+      example: "?list=YOUR-SHARED-LIST-UUID",
+    }), { status: 400, headers: corsHeaders });
+  }
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const apiKey =
+    Deno.env.get("SUPABASE_ANON_KEY") ??
+    Deno.env.get("SUPABASE_PUBLISHABLE_KEY");
+
+  if (!supabaseUrl || !apiKey) {
+    return new Response(JSON.stringify({
+      error: "Server configuration is incomplete.",
+    }), { status: 500, headers: corsHeaders });
+  }
+
+  const query = new URLSearchParams({
+    select: "id,name,checked,status,sort_order,created_at",
+    list_id: `eq.${listId}`,
+    order: "sort_order.asc,created_at.asc",
+  });
+
+  try {
+    const response = await fetch(
+      `${supabaseUrl}/rest/v1/shopping_items?${query.toString()}`,
+      {
+        method: "GET",
+        headers: {
+          apikey: apiKey,
+          "x-list-key": listId,
+        },
+      },
+    );
+
+    if (!response.ok) {
+      return new Response(JSON.stringify({
+        error: "Could not read the shopping list.",
+        status: response.status,
+      }), { status: 502, headers: corsHeaders });
+    }
+
+    const items = await response.json();
+    return new Response(JSON.stringify({
+      read_only: true,
+      count: items.length,
+      items,
+    }), { status: 200, headers: corsHeaders });
+  } catch (_error) {
+    return new Response(JSON.stringify({
+      error: "The database could not be reached.",
+    }), { status: 502, headers: corsHeaders });
+  }
+});
