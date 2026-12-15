@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta name="description" content="家族で共有するやることリスト">
+  <title>やることリスト</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+<main class="app-shell">
+  <header class="topbar">
+    <h1 id="page-title">やることリスト</h1>
+    <button id="refresh-button" class="text-button" type="button">↻ 更新</button>
+  </header>
+  <section id="todo-screen" class="screen">
+    <section id="overdue-section" class="list-section overdue-section" hidden>
+      <h2>やってないこと</h2><ul id="overdue-list" class="item-list"></ul>
+    </section>
+    <section class="list-section"><h2>今日中</h2><ul id="today-list" class="item-list"></ul><p id="today-empty" class="empty-message">タスクはありません</p></section>
+    <section class="list-section"><h2>今週中</h2><ul id="week-list" class="item-list"></ul><p id="week-empty" class="empty-message">タスクはありません</p></section>
+    <section class="list-section"><h2>いつか</h2><ul id="someday-list" class="item-list"></ul><p id="someday-empty" class="empty-message">タスクはありません</p></section>
+    <section class="list-section completed-section"><h2>完了タスク</h2><ul id="completed-list" class="item-list"></ul><p id="completed-empty" class="empty-message">完了したタスクはありません</p><button id="clear-completed-button" class="secondary-button" type="button">完了リストを一括削除</button></section>
+  </section>
+  <section id="manage-screen" class="screen" hidden>
+    <section class="form-section">
+      <h2>通常タスク登録</h2>
+      <label for="normal-name">リスト名</label><input id="normal-name" type="text" maxlength="120" placeholder="例：書類の整理">
+      <label for="normal-date">日付（期限なしの場合は空欄）</label><input id="normal-date" type="date">
+      <button id="add-normal" class="primary-button" type="button">通常タスクを登録</button>
+      <h3>登録済み通常タスク</h3><ul id="normal-registered" class="item-list"></ul><p id="normal-empty" class="empty-message">登録済みの通常タスクはありません</p>
+    </section>
+    <section class="form-section">
+      <h2>繰り返しタスク登録</h2>
+      <label for="repeat-name">リスト名</label><input id="repeat-name" type="text" maxlength="120" placeholder="例：トイレ掃除">
+      <label for="repeat-first">初回</label><input id="repeat-first" type="date">
+      <label for="repeat-interval">間隔（日・1〜366）</label><input id="repeat-interval" type="number" min="1" max="366" step="1" value="7" inputmode="numeric">
+      <button id="add-repeat" class="primary-button" type="button">繰り返しタスクを登録</button>
+      <h3>登録済み繰り返しタスク</h3><ul id="repeat-registered" class="item-list"></ul><p id="repeat-empty" class="empty-message">登録済みの繰り返しタスクはありません</p>
+    </section>
+    <section class="form-section">
+      <h2>完了タスクの管理</h2>
+      <ul id="completed-registered" class="item-list"></ul>
+      <p id="completed-registered-empty" class="empty-message">完了タスクはありません</p>
+      </section>
+  </section>
+  <nav class="bottom-nav" aria-label="画面切り替え">
+    <button class="nav-button is-active" data-screen="todo" type="button" aria-current="page"><span>☑</span>やることリスト</button>
+    <button class="nav-button" data-screen="manage" type="button"><span>＋</span>タスク登録</button>
+  </nav>
+</main>
+<div id="loading-indicator" class="loading-indicator" hidden>更新中…</div><div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body></html>
