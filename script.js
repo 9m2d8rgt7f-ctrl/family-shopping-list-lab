@@ -1,6 +1,6 @@
 /* Supabase project settings are added after the project is created. */
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://gxfmvcofiksapvfmjnoa.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_NEdee0E1lDbGt1ofsbrA0w_9OmY9cIM";
 
 const state = { items: [], screen: "shopping", client: null, listId: null };
 const el = {
