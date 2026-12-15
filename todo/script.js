@@ -1,5 +1,5 @@
-const SUPABASE_URL="https://mcouagpusyzqpexmikao.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_D6trtQdutobwt0AHjCcfrg_AdFYqjn5";
+const SUPABASE_URL="YOUR_SUPABASE_URL";
+const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
 const state={client:null,listId:null,items:[],recurring:[],screen:"todo"};
 const $=s=>document.querySelector(s);
 const el={
