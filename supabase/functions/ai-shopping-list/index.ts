@@ -35,7 +35,12 @@ Deno.serve(async (req: Request) => {
   }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const publishableKeysJson = Deno.env.get("SUPABASE_PUBLISHABLE_KEYS");
+  const publishableKeys = publishableKeysJson
+    ? JSON.parse(publishableKeysJson)
+    : null;
   const apiKey =
+    publishableKeys?.default ??
     Deno.env.get("SUPABASE_ANON_KEY") ??
     Deno.env.get("SUPABASE_PUBLISHABLE_KEY");
 
