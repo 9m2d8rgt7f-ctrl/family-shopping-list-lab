@@ -2,72 +2,24 @@
   "read_only": true,
   "source": "Supabase ai-shopping-list Edge Function",
   "source_url": "https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/ai-shopping-list?list=035d1943-3697-4446-a2f7-92006dff1cbe",
-  "fetched_at": "2026-12-15T23:14:00+09:00",
-  "count": 8,
+  "fetched_at": "2026-12-15",
+  "count": 2,
   "items": [
     {
-      "id": "eaf217ad-93c6-4e5f-b2c2-9218dc646a28",
-      "name": "お米",
+      "id": "59d4215b-70bf-4026-b58c-70606474bdd1",
+      "name": "コーヒー",
       "checked": false,
-      "status": "active",
-      "sort_order": 1,
-      "created_at": "2026-12-15T12:59:08.167606+00:00"
+      "status": "completed",
+      "sort_order": 9,
+      "created_at": "2026-12-15T13:04:33.160748+00:00"
     },
     {
-      "id": "4702c606-aa4b-46b0-a32b-0f75eda6f124",
-      "name": "大根",
+      "id": "0322d0e1-ddb8-443d-bcbe-4164a225c741",
+      "name": "柔軟剤",
       "checked": false,
       "status": "active",
-      "sort_order": 2,
-      "created_at": "2026-12-15T12:59:08.167606+00:00"
-    },
-    {
-      "id": "30665262-e52f-415d-a2da-8173f905bab5",
-      "name": "ウインナー（あれば大袋）",
-      "checked": false,
-      "status": "active",
-      "sort_order": 3,
-      "created_at": "2026-12-15T12:59:08.167606+00:00"
-    },
-    {
-      "id": "f1b2ea01-a002-4264-bf59-2516c68c6e07",
-      "name": "厚揚げ",
-      "checked": false,
-      "status": "active",
-      "sort_order": 4,
-      "created_at": "2026-12-15T12:59:08.167606+00:00"
-    },
-    {
-      "id": "5f477a1b-efef-47f1-9395-32348342edbd",
-      "name": "卵",
-      "checked": false,
-      "status": "active",
-      "sort_order": 5,
-      "created_at": "2026-12-15T12:59:08.167606+00:00"
-    },
-    {
-      "id": "890ba50a-0526-405a-a6de-4c12139c721c",
-      "name": "もつ（あれば）",
-      "checked": false,
-      "status": "active",
-      "sort_order": 6,
-      "created_at": "2026-12-15T12:59:08.167606+00:00"
-    },
-    {
-      "id": "d54f25c3-27a4-46e8-9d26-ca3e456a18f1",
-      "name": "万能ネギ",
-      "checked": false,
-      "status": "active",
-      "sort_order": 7,
-      "created_at": "2026-12-15T12:59:08.167606+00:00"
-    },
-    {
-      "id": "bf150dc2-d11b-4376-ab1d-c61ef00a25ea",
-      "name": "からし（おうちになければ",
-      "checked": false,
-      "status": "active",
-      "sort_order": 8,
-      "created_at": "2026-12-15T12:59:08.167606+00:00"
+      "sort_order": 12,
+      "created_at": "2026-12-15T13:04:33.160748+00:00"
     }
   ]
 }
