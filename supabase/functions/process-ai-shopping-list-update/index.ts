@@ -54,7 +54,7 @@ async function githubGet(path: string, token: string) {
   if (file.encoding !== "base64" || typeof file.content !== "string") {
     throw new Error(`GitHub file encoding is unsupported: ${path}`);
   }
-  const bytes = Uint8Array.from(atob(file.content.replace(/\\n/g, "")), c => c.charCodeAt(0));
+  const bytes = Uint8Array.from(atob(file.content.replace(/\n/g, "")), c => c.charCodeAt(0));
   return { content: new TextDecoder().decode(bytes), sha: file.sha };
 }
 
@@ -108,7 +108,6 @@ Deno.serve(async (req: Request) => {
       method: "POST",
       headers: {
         "apikey": apiKey,
-        "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json",
         "x-list-key": LIST_ID,
       },
