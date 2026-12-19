@@ -1,1 +1,7 @@
-{"success":false,"skipped":true,"message":"No pending request to process."}
+{
+  "success": false,
+  "database_saved": false,
+  "conflict": false,
+  "error": "WITH ORDINALITY cannot be used with a column definition list",
+  "http_status": 502
+}
