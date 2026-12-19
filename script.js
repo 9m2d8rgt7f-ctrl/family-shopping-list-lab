@@ -2,7 +2,6 @@
 const SUPABASE_URL = "https://gxfmvcofiksapvfmjnoa.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_NEdee0E1lDbGt1ofsbrA0w_9OmY9cIM";
 const GITHUB_SYNC_URL = "https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/sync-github-shopping-list";
-const GITHUB_SNAPSHOT_URL = "https://raw.githubusercontent.com/9m2d8rgt7f-ctrl/family-shopping-list-lab/main/ai-data/shopping-list.json";
 
 const state = { items: [], screen: "shopping", client: null, listId: null, syncPending: false, syncInFlight: false };
 const el = {
