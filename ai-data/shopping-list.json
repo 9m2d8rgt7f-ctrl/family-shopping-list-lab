@@ -7,7 +7,7 @@
   "items": [
     {
       "id": "59d4215b-70bf-4026-b58c-70606474bdd1",
-      "name": "牛乳",
+      "name": "コーヒー☕︎",
       "checked": false,
       "status": "completed",
       "sort_order": 9,
@@ -15,7 +15,7 @@
     },
     {
       "id": "0322d0e1-ddb8-443d-bcbe-4164a225c741",
-      "name": "サラダ",
+      "name": "酒🍶",
       "checked": false,
       "status": "active",
       "sort_order": 12,
