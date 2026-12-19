@@ -2,8 +2,8 @@
   "schema_version": 1,
   "request_status": "pending",
   "list_id": "035d1943-3697-4446-a2f7-92006dff1cbe",
-  "request_id": "085e54a1-1822-4082-b98d-479690c15d0d",
-  "expected_fetched_at": "2026-12-19T10:00:55.801Z",
+  "request_id": "0e9af131-d94e-40b8-89ac-0933319a334c",
+  "expected_fetched_at": "2026-12-19T10:13:30.697Z",
   "expected_items": [
     {
       "id": "cbde9c2b-5dc5-4d59-afdd-85b06e0d8d1e",
@@ -28,6 +28,14 @@
       "status": "active",
       "sort_order": 19,
       "created_at": "2026-12-19T10:00:54.465998+00:00"
+    },
+    {
+      "id": "65888b3a-9ef9-46ae-81c3-a6304cfd1dc0",
+      "name": "AI追加テスト商品",
+      "checked": false,
+      "status": "active",
+      "sort_order": 20,
+      "created_at": "2026-12-19T10:13:29.46984+00:00"
     }
   ],
   "new_items": [
@@ -56,12 +64,12 @@
       "created_at": "2026-12-19T10:00:54.465998+00:00"
     },
     {
-      "id": null,
+      "id": "65888b3a-9ef9-46ae-81c3-a6304cfd1dc0",
       "name": "AI追加テスト商品",
       "checked": false,
-      "status": "active",
+      "status": "completed",
       "sort_order": 20,
-      "created_at": null
+      "created_at": "2026-12-19T10:13:29.46984+00:00"
     }
   ]
 }
