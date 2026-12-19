@@ -28,23 +28,29 @@ jobs:
           LIST_ID="$(jq -r '.list_id // ""' ai-data/shopping-list-update.json)"
 
           if [ "$REQUEST_STATUS" != "pending" ] || [ -z "$REQUEST_ID" ] || [ "$REQUEST_ID" = "null" ]; then
-            echo "No pending request to process."
+            printf '%s\n' '{"success":false,"skipped":true,"message":"No pending request to process."}' > /tmp/ai-update-result.json
+            echo "http_status=204" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
           if [ "$LIST_ID" != "035d1943-3697-4446-a2f7-92006dff1cbe" ]; then
-            echo "Unexpected list_id. Refusing to process."
-            exit 1
+            printf '%s\n' '{"success":false,"error":"Unexpected list_id. Refusing to process."}' > /tmp/ai-update-result.json
+            echo "http_status=400" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
 
-          RESPONSE="$(curl --silent --show-error --fail-with-body \
+          HTTP_STATUS="$(curl --silent --show-error -o /tmp/ai-update-response.json -w '%{http_code}' \
             -X POST \
             -H "Content-Type: application/json" \
             --data "{\"list_id\":\"$LIST_ID\",\"request_id\":\"$REQUEST_ID\"}" \
-            "https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/process-ai-shopping-list-update")"
+            "https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/process-ai-shopping-list-update" || true)"
 
-          printf '%s\n' "$RESPONSE" | jq .
-          printf '%s\n' "$RESPONSE" > /tmp/ai-update-result.json
+          if [ -s /tmp/ai-update-response.json ] && jq -e . /tmp/ai-update-response.json >/dev/null 2>&1; then
+            jq --argjson http_status "${HTTP_STATUS:-0}" '. + {http_status: $http_status}' /tmp/ai-update-response.json > /tmp/ai-update-result.json
+          else
+            jq -n --argjson http_status "${HTTP_STATUS:-0}" '{success:false,http_status:$http_status,error:"No valid JSON response was returned by the processing endpoint."}' > /tmp/ai-update-result.json
+          fi
+          echo "http_status=${HTTP_STATUS:-0}" >> "$GITHUB_OUTPUT"
 
       - name: Save processing result for the AI concierge
         if: always()
@@ -69,4 +75,12 @@ jobs:
               -f message="Record AI shopping update result" \
               -f content="$CONTENT" \
               -f branch="main" >/dev/null
+          fi
+
+      - name: Mark unsuccessful processing run
+        if: always()
+        run: |
+          STATUS="${{ steps.process.outputs.http_status }}"
+          if [ -n "$STATUS" ] && [ "$STATUS" -ge 400 ]; then
+            exit 1
           fi
