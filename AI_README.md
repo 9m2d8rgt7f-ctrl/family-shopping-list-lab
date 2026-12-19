@@ -12,7 +12,7 @@
 - `checked=true` はチェック済みを示す。
 - この表示用ファイルを直接編集してはならない。
 
-## リストを更新するとき（仕様案・処理は未実装）
+## リストを更新するとき
 
 AIによる更新は、表示用ファイルを直接書き換えず、`ai-data/shopping-list-update.json` に更新要求を記入する方式とする。
 
@@ -32,7 +32,7 @@ AIによる更新は、表示用ファイルを直接書き換えず、`ai-data/
    - `new_items`: 変更後のリスト全体を記入する。既存項目の `id` と `created_at` は維持し、新規項目ではこれらを省略してよい。全項目の `name`, `checked`, `status`, `sort_order` を正しく指定する
 6. 更新要求ファイルを書き込んだだけでは、更新成功と判断しない。Supabaseへの保存成功が確認されるまで、ユーザーに更新完了と伝えない。
 
-## 更新処理側で必要な検証（未実装）
+## 更新処理側で行う検証
 
 - `request_status=pending` 以外は処理しない。
 - `list_id`、`schema_version`、JSON形式、各項目の必須値を検証する。
@@ -45,7 +45,11 @@ AIによる更新は、表示用ファイルを直接書き換えず、`ai-data/
 
 ## 現在の実装状況
 
-この文書と更新要求テンプレートは仕様整理用。AI更新要求をSupabaseへ保存するEdge Functionや、表示用スナップショットへの反映処理はまだ実装されていない。現時点では `shopping-list.json` が表示元であり、アプリの書き込み先はSupabase。
+- AI更新要求を処理するEdge Function `process-ai-shopping-list-update` を実装・デプロイ済み。
+- GitHub Actions `process-ai-shopping-list-update.yml` を作成済み。更新要求ファイルへのpushをきっかけにEdge Functionを呼び出す。
+- 処理結果は `ai-data/shopping-list-update-result.json` に記録する。
+- Supabase側の原子的な比較・保存RPCを作成するSQLは `supabase-ai-shopping-update.sql`。**このSQLを実験用SupabaseのSQL Editorで実行するまでは、保存処理は完成しない。**
+- 表示元は引き続き `shopping-list.json`、人間のアプリ操作の書き込み先はSupabase。
 
 ## 重要
 
