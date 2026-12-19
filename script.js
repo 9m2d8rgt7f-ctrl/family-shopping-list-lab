@@ -4,7 +4,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_NEdee0E1lDbGt1ofsbrA0w_9OmY9cIM";
 const GITHUB_SYNC_URL = "https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/sync-github-shopping-list";
 const GITHUB_SNAPSHOT_URL = "https://raw.githubusercontent.com/9m2d8rgt7f-ctrl/family-shopping-list-lab/main/ai-data/shopping-list.json";
 
-const state = { items: [], screen: "shopping", client: null, listId: null, syncPending: false };
+const state = { items: [], screen: "shopping", client: null, listId: null, syncPending: false, syncInFlight: false };
 const el = {
   title: document.querySelector("#page-title"),
   refresh: document.querySelector("#refresh-button"),
@@ -114,7 +114,6 @@ async function syncGitHubSnapshot() {
     if (!response.ok || result.success !== true) {
       throw new Error(result.error || "GitHub同期に失敗しました。");
     }
-    state.syncPending = false;
     return true;
   } catch (error) {
     console.error("GitHub sync failed:", error);
@@ -123,48 +122,50 @@ async function syncGitHubSnapshot() {
   }
 }
 
-async function syncAfterSave(successMessage) {
-  const synced = await syncGitHubSnapshot();
-  if (!synced) {
-    showToast("GitHubへの反映に失敗しました。更新ボタンから再試行できます。");
-    return;
-  }
-  // After Supabase has been synchronized to GitHub, refresh the display
-  // from GitHub so the screen always follows the configured display source.
-  const loaded = await loadItems();
-  if (loaded && successMessage) showToast(successMessage);
+function requestGitHubSync() {
+  state.syncPending = true;
+  if (state.syncInFlight) return;
+  state.syncInFlight = true;
+
+  (async () => {
+    while (state.syncPending) {
+      state.syncPending = false;
+      const synced = await syncGitHubSnapshot();
+      if (!synced) {
+        state.syncPending = true;
+        showToast("GitHubへの反映に失敗しました。更新ボタンから再試行できます。");
+        break;
+      }
+    }
+    state.syncInFlight = false;
+  })();
+}
+
+function syncAfterSave(successMessage) {
+  if (successMessage) showToast(successMessage);
+  // Keep the app responsive: synchronize the AI-facing GitHub snapshot
+  // in the background after the Supabase save has succeeded.
+  requestGitHubSync();
 }
 
 async function loadItems() {
   if (!ensureReady()) return false;
   setLoading(true);
   try {
-    // The visible list is read from the GitHub snapshot. The Supabase client
-    // remains the write destination for app interactions.
-    const response = await fetch(GITHUB_SNAPSHOT_URL + "?t=" + Date.now(), {
-      method: "GET",
-      cache: "no-store"
-    });
-    if (!response.ok) throw new Error("GitHub snapshot request failed: " + response.status);
-    const snapshot = await response.json();
-    if (!snapshot || !Array.isArray(snapshot.items)) {
-      throw new Error("GitHub snapshot format is invalid.");
-    }
-    state.items = snapshot.items
-      .map(item => ({
-        id: item.id,
-        name: item.name,
-        checked: Boolean(item.checked),
-        status: item.status || (item.checked ? "completed" : "active"),
-        sort_order: item.sort_order ?? 0,
-        created_at: item.created_at || null
-      }))
-      .sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0));
+    // Human-facing app reads directly from Supabase for the latest data.
+    const { data, error } = await state.client
+      .from("shopping_items")
+      .select("id, name, checked, status, sort_order, created_at")
+      .eq("list_id", state.listId)
+      .order("sort_order", { ascending: true })
+      .order("created_at", { ascending: true });
+    if (error) throw error;
+    state.items = data || [];
     render();
     return true;
   } catch (error) {
-    console.error("GitHub snapshot load failed:", error);
-    showToast("GitHub内のリストを読み込めませんでした。通信状況を確認してください。");
+    console.error("Supabase list load failed:", error);
+    showToast("読み込みに失敗しました。通信状況や設定を確認してください。");
     return false;
   } finally {
     setLoading(false);
@@ -193,7 +194,7 @@ async function addItems() {
     el.input.value = "";
     await loadItems();
     switchScreen("shopping");
-    await syncAfterSave(names.length + "件追加しました。");
+    syncAfterSave(names.length + "件追加しました。");
   } catch (error) {
     console.error(error);
     showToast("追加できませんでした。");
@@ -215,7 +216,7 @@ async function updateItem(id, changes) {
     showToast("変更を保存できませんでした。");
     return;
   }
-  await syncAfterSave();
+  syncAfterSave();
 }
 
 async function deleteItem(id) {
@@ -228,7 +229,7 @@ async function deleteItem(id) {
   }
   state.items = state.items.filter(item => item.id !== id);
   render();
-  await syncAfterSave();
+  syncAfterSave();
 }
 
 async function completeCheckedItems() {
@@ -246,7 +247,7 @@ async function completeCheckedItems() {
       .eq("list_id", state.listId);
     if (error) throw error;
     await loadItems();
-    await syncAfterSave(ids.length + "件を完了リストに移動しました。");
+    syncAfterSave(ids.length + "件を完了リストに移動しました。");
   } catch (error) {
     console.error(error);
     showToast("完了処理に失敗しました。");
@@ -267,7 +268,7 @@ async function restoreItem(id) {
     return;
   }
   await loadItems();
-  await syncAfterSave();
+  syncAfterSave();
 }
 
 async function clearCompleted() {
@@ -283,7 +284,7 @@ async function clearCompleted() {
   }
   state.items = state.items.filter(item => item.status !== "completed");
   render();
-  await syncAfterSave();
+  syncAfterSave();
 }
 
 function generateListId() {
@@ -299,9 +300,8 @@ function initialize() {
   el.navButtons.forEach(button => button.addEventListener("click", () => switchScreen(button.dataset.screen)));
   el.refresh.addEventListener("click", async () => {
     await loadItems();
-    if (state.syncPending) {
-      const synced = await syncGitHubSnapshot();
-      showToast(synced ? "GitHubへの反映が完了しました。" : "GitHubへの反映に失敗しました。もう一度更新してください。");
+    if (state.syncPending && !state.syncInFlight) {
+      requestGitHubSync();
     }
   });
   el.add.addEventListener("click", addItems);
