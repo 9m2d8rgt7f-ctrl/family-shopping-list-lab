@@ -6,3 +6,6 @@ verify_jwt = false
 
 [functions.sync-github-shopping-list]
 verify_jwt = false
+
+[functions.process-ai-shopping-list-update]
+verify_jwt = false
