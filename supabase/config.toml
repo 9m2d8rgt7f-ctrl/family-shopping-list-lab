@@ -3,3 +3,6 @@ verify_jwt = false
 
 [functions.ai-todo-list]
 verify_jwt = false
+
+[functions.sync-github-shopping-list]
+verify_jwt = false
