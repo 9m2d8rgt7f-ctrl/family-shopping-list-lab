@@ -2,12 +2,12 @@
   "read_only": true,
   "source": "Supabase ai-shopping-list Edge Function",
   "source_url": "https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/ai-shopping-list?list=035d1943-3697-4446-a2f7-92006dff1cbe",
-  "fetched_at": "2026-12-15",
-  "count": 2,
+  "fetched_at": "2026-12-19T08:06:45.922Z",
+  "count": 5,
   "items": [
     {
       "id": "59d4215b-70bf-4026-b58c-70606474bdd1",
-      "name": "コーヒー☕︎",
+      "name": "コーヒー",
       "checked": false,
       "status": "completed",
       "sort_order": 9,
@@ -15,11 +15,35 @@
     },
     {
       "id": "0322d0e1-ddb8-443d-bcbe-4164a225c741",
-      "name": "酒🍶",
+      "name": "柔軟剤",
       "checked": false,
-      "status": "active",
+      "status": "completed",
       "sort_order": 12,
       "created_at": "2026-12-15T13:04:33.160748+00:00"
+    },
+    {
+      "id": "5d333049-7d4d-4679-a599-1860118d33ae",
+      "name": "たらこ",
+      "checked": true,
+      "status": "active",
+      "sort_order": 13,
+      "created_at": "2026-12-15T14:25:39.21556+00:00"
+    },
+    {
+      "id": "440f2cfa-8917-4525-b7ad-b63f10bc2daa",
+      "name": "明太子",
+      "checked": false,
+      "status": "completed",
+      "sort_order": 14,
+      "created_at": "2026-12-15T14:25:39.21556+00:00"
+    },
+    {
+      "id": "56788973-2612-42f5-a929-08830beb1dfd",
+      "name": "明太マヨ牛丼",
+      "checked": false,
+      "status": "active",
+      "sort_order": 15,
+      "created_at": "2026-12-15T14:25:39.21556+00:00"
     }
   ]
 }
