@@ -1,7 +1,9 @@
 {
-  "success": false,
-  "database_saved": false,
-  "conflict": false,
-  "error": "WITH ORDINALITY cannot be used with a column definition list",
-  "http_status": 502
+  "success": true,
+  "database_saved": true,
+  "snapshot_synced": true,
+  "duplicate_request": false,
+  "count": 3,
+  "fetched_at": "2026-12-19T10:00:55.801Z",
+  "http_status": 200
 }
