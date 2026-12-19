@@ -2,8 +2,8 @@
   "schema_version": 1,
   "request_status": "pending",
   "list_id": "035d1943-3697-4446-a2f7-92006dff1cbe",
-  "request_id": "7c3a9e12-6f45-4b81-9d20-3a6f8c2e5104",
-  "expected_fetched_at": "2026-12-19T12:01:29.920Z",
+  "request_id": "a8f4c2d1-7b63-4e90-9c25-6d1a3f8b2e47",
+  "expected_fetched_at": "2026-12-19T12:14:30.569Z",
   "expected_items": [
     {
       "id": "cbde9c2b-5dc5-4d59-afdd-85b06e0d8d1e",
@@ -17,19 +17,27 @@
       "id": "74451fa5-258e-45a9-b7b1-9236bed0aa6d",
       "name": "お米",
       "checked": false,
-      "status": "active",
+      "status": "completed",
       "sort_order": 21,
       "created_at": "2026-12-19T11:55:10.239757+00:00"
     }
   ],
   "new_items": [
     {
-      "id": "74451fa5-258e-45a9-b7b1-9236bed0aa6d",
-      "name": "お米",
+      "id": "cbde9c2b-5dc5-4d59-afdd-85b06e0d8d1e",
+      "name": "回数券",
+      "checked": false,
+      "status": "completed",
+      "sort_order": 17,
+      "created_at": "2026-12-19T08:28:08.033854+00:00"
+    },
+    {
+      "id": null,
+      "name": "リストバンド",
       "checked": false,
       "status": "active",
-      "sort_order": 21,
-      "created_at": "2026-12-19T11:55:10.239757+00:00"
+      "sort_order": 22,
+      "created_at": null
     }
   ]
 }
