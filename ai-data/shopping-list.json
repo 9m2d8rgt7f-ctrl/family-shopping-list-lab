@@ -1,26 +1,12 @@
 {
   "read_only": true,
-  "source": "Supabase ai-shopping-list Edge Function",
+  "source": "Manually edited GitHub snapshot; not written to Supabase",
   "source_url": "https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/ai-shopping-list?list=035d1943-3697-4446-a2f7-92006dff1cbe",
   "fetched_at": "2026-12-19T08:28:17.254Z",
-  "count": 7,
+  "manually_updated_at": "2026-12-19T08:31:06.523Z",
+  "manual_update_note": "Completed items cleared, 回数券 moved to completed, 米 added as active. These changes exist only in this GitHub JSON snapshot.",
+  "count": 3,
   "items": [
-    {
-      "id": "59d4215b-70bf-4026-b58c-70606474bdd1",
-      "name": "コーヒー",
-      "checked": false,
-      "status": "completed",
-      "sort_order": 9,
-      "created_at": "2026-12-15T13:04:33.160748+00:00"
-    },
-    {
-      "id": "0322d0e1-ddb8-443d-bcbe-4164a225c741",
-      "name": "柔軟剤",
-      "checked": false,
-      "status": "completed",
-      "sort_order": 12,
-      "created_at": "2026-12-15T13:04:33.160748+00:00"
-    },
     {
       "id": "5d333049-7d4d-4679-a599-1860118d33ae",
       "name": "たらこ",
@@ -30,36 +16,20 @@
       "created_at": "2026-12-15T14:25:39.21556+00:00"
     },
     {
-      "id": "440f2cfa-8917-4525-b7ad-b63f10bc2daa",
-      "name": "明太子",
-      "checked": false,
-      "status": "completed",
-      "sort_order": 14,
-      "created_at": "2026-12-15T14:25:39.21556+00:00"
-    },
-    {
-      "id": "56788973-2612-42f5-a929-08830beb1dfd",
-      "name": "明太マヨ牛丼",
-      "checked": false,
-      "status": "completed",
-      "sort_order": 15,
-      "created_at": "2026-12-15T14:25:39.21556+00:00"
-    },
-    {
-      "id": "850b9847-7cc2-4489-a334-5ddcc5ab62ff",
-      "name": "サラダ",
-      "checked": false,
-      "status": "completed",
-      "sort_order": 16,
-      "created_at": "2026-12-19T08:27:52.317288+00:00"
-    },
-    {
       "id": "cbde9c2b-5dc5-4d59-afdd-85b06e0d8d1e",
       "name": "回数券",
       "checked": false,
-      "status": "active",
+      "status": "completed",
       "sort_order": 17,
       "created_at": "2026-12-19T08:28:08.033854+00:00"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "米",
+      "checked": false,
+      "status": "active",
+      "sort_order": 18,
+      "created_at": "2026-12-19T08:31:06.523Z"
     }
   ]
 }
