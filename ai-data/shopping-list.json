@@ -2,7 +2,7 @@
   "read_only": true,
   "source": "Supabase ai-shopping-list Edge Function",
   "source_url": "https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/ai-shopping-list?list=035d1943-3697-4446-a2f7-92006dff1cbe",
-  "fetched_at": "2026-12-19T08:28:00.179Z",
+  "fetched_at": "2026-12-19T08:28:01.177Z",
   "count": 6,
   "items": [
     {
@@ -40,8 +40,8 @@
     {
       "id": "56788973-2612-42f5-a929-08830beb1dfd",
       "name": "明太マヨ牛丼",
-      "checked": true,
-      "status": "active",
+      "checked": false,
+      "status": "completed",
       "sort_order": 15,
       "created_at": "2026-12-15T14:25:39.21556+00:00"
     },
