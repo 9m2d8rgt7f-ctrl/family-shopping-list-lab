@@ -94,7 +94,7 @@ begin
       as n(id uuid, name text, checked boolean, status text, sort_order bigint, created_at timestamptz)
     where n.name is null or length(trim(n.name)) = 0
        or n.checked is null
-       or n.status not in ('active', 'completed')
+       or n.status is null or n.status not in ('active', 'completed')
        or n.sort_order is null
   ) then
     raise exception 'new_items contains an invalid item';
