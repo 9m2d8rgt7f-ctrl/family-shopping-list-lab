@@ -2,7 +2,7 @@
   "read_only": true,
   "source": "Supabase ai-shopping-list Edge Function",
   "source_url": "https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/ai-shopping-list?list=035d1943-3697-4446-a2f7-92006dff1cbe",
-  "fetched_at": "2026-12-19T08:06:45.922Z",
+  "fetched_at": "2026-12-19T08:27:44.217Z",
   "count": 5,
   "items": [
     {
@@ -24,8 +24,8 @@
     {
       "id": "5d333049-7d4d-4679-a599-1860118d33ae",
       "name": "たらこ",
-      "checked": true,
-      "status": "active",
+      "checked": false,
+      "status": "completed",
       "sort_order": 13,
       "created_at": "2026-12-15T14:25:39.21556+00:00"
     },
