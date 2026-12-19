@@ -1,0 +1,72 @@
+name: Process AI shopping list update
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "ai-data/shopping-list-update.json"
+
+permissions:
+  contents: write
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Submit pending request to Supabase
+        id: process
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REQUEST_STATUS="$(jq -r '.request_status // ""' ai-data/shopping-list-update.json)"
+          REQUEST_ID="$(jq -r '.request_id // ""' ai-data/shopping-list-update.json)"
+          LIST_ID="$(jq -r '.list_id // ""' ai-data/shopping-list-update.json)"
+
+          if [ "$REQUEST_STATUS" != "pending" ] || [ -z "$REQUEST_ID" ] || [ "$REQUEST_ID" = "null" ]; then
+            echo "No pending request to process."
+            exit 0
+          fi
+
+          if [ "$LIST_ID" != "035d1943-3697-4446-a2f7-92006dff1cbe" ]; then
+            echo "Unexpected list_id. Refusing to process."
+            exit 1
+          fi
+
+          RESPONSE="$(curl --silent --show-error --fail-with-body \
+            -X POST \
+            -H "Content-Type: application/json" \
+            --data "{\"list_id\":\"$LIST_ID\",\"request_id\":\"$REQUEST_ID\"}" \
+            "https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/process-ai-shopping-list-update")"
+
+          printf '%s\n' "$RESPONSE" | jq .
+          printf '%s\n' "$RESPONSE" > /tmp/ai-update-result.json
+
+      - name: Save processing result for the AI concierge
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -f /tmp/ai-update-result.json ]; then
+            printf '%s\n' '{"success":false,"error":"The workflow did not produce a processing response."}' > /tmp/ai-update-result.json
+          fi
+          CONTENT="$(base64 -w 0 /tmp/ai-update-result.json)"
+          API_PATH="repos/9m2d8rgt7f-ctrl/family-shopping-list-lab/contents/ai-data/shopping-list-update-result.json"
+          SHA="$(gh api "$API_PATH" --jq .sha 2>/dev/null || true)"
+          if [ -n "$SHA" ]; then
+            gh api --method PUT "$API_PATH" \
+              -f message="Record AI shopping update result" \
+              -f content="$CONTENT" \
+              -f sha="$SHA" \
+              -f branch="main" >/dev/null
+          else
+            gh api --method PUT "$API_PATH" \
+              -f message="Record AI shopping update result" \
+              -f content="$CONTENT" \
+              -f branch="main" >/dev/null
+          fi
