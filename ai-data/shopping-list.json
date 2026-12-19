@@ -2,13 +2,13 @@
   "read_only": true,
   "source": "Supabase ai-shopping-list Edge Function",
   "source_url": "https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/ai-shopping-list?list=035d1943-3697-4446-a2f7-92006dff1cbe",
-  "fetched_at": "2026-12-19T08:39:18.274Z",
+  "fetched_at": "2026-12-19T08:39:20.548Z",
   "count": 2,
   "items": [
     {
       "id": "cbde9c2b-5dc5-4d59-afdd-85b06e0d8d1e",
       "name": "回数券",
-      "checked": false,
+      "checked": true,
       "status": "active",
       "sort_order": 17,
       "created_at": "2026-12-19T08:28:08.033854+00:00"
