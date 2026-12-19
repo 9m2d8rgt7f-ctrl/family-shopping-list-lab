@@ -76,13 +76,13 @@ begin
         'status', e.status,
         'sort_order', e.sort_order,
         'created_at', e.created_at
-      ) order by e.ordinality
+      ) order by e.sort_order, e.created_at
     ),
     '[]'::jsonb
   )
   into v_expected_normalized
-  from jsonb_to_recordset(p_expected_items) with ordinality
-    as e(id uuid, name text, checked boolean, status text, sort_order bigint, created_at timestamptz, ordinality bigint);
+  from jsonb_to_recordset(p_expected_items)
+    as e(id uuid, name text, checked boolean, status text, sort_order bigint, created_at timestamptz);
 
   if v_current_items <> v_expected_normalized then
     return jsonb_build_object('success', false, 'conflict', true, 'message', 'The list changed after the AI read it. No data was changed.');
