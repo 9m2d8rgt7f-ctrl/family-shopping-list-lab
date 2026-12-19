@@ -45,6 +45,12 @@ jobs:
             --data "{\"list_id\":\"$LIST_ID\",\"request_id\":\"$REQUEST_ID\"}" \
             "https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/process-ai-shopping-list-update" || true)"
 
+          if [[ "${HTTP_STATUS:-}" =~ ^[0-9]{3}$ ]]; then
+            HTTP_STATUS=$((10#$HTTP_STATUS))
+          else
+            HTTP_STATUS=0
+          fi
+
           if [ -s /tmp/ai-update-response.json ] && jq -e . /tmp/ai-update-response.json >/dev/null 2>&1; then
             jq --argjson http_status "${HTTP_STATUS:-0}" '. + {http_status: $http_status}' /tmp/ai-update-response.json > /tmp/ai-update-result.json
           else
