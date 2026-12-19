@@ -2,24 +2,32 @@
   "schema_version": 1,
   "request_status": "pending",
   "list_id": "035d1943-3697-4446-a2f7-92006dff1cbe",
-  "request_id": "a8f4c2d1-7b63-4e90-9c25-6d1a3f8b2e47",
-  "expected_fetched_at": "2026-12-19T12:14:30.569Z",
+  "request_id": "c91e7a42-5b36-4d80-a2f1-6e9b7c3d5a20",
+  "expected_fetched_at": "2026-12-19T12:33:30.769Z",
   "expected_items": [
     {
       "id": "cbde9c2b-5dc5-4d59-afdd-85b06e0d8d1e",
       "name": "回数券",
       "checked": false,
-      "status": "active",
+      "status": "completed",
       "sort_order": 17,
       "created_at": "2026-12-19T08:28:08.033854+00:00"
     },
     {
-      "id": "74451fa5-258e-45a9-b7b1-9236bed0aa6d",
-      "name": "お米",
+      "id": "471b4940-497c-4e3e-95ee-a4ccffedde22",
+      "name": "リストバンド",
       "checked": false,
-      "status": "completed",
-      "sort_order": 21,
-      "created_at": "2026-12-19T11:55:10.239757+00:00"
+      "status": "active",
+      "sort_order": 22,
+      "created_at": "2026-12-19T12:26:09.397608+00:00"
+    },
+    {
+      "id": "31a94a69-0360-4055-abb8-efeff3d68b40",
+      "name": "牛乳2つ",
+      "checked": false,
+      "status": "active",
+      "sort_order": 23,
+      "created_at": "2026-12-19T12:33:30.354693+00:00"
     }
   ],
   "new_items": [
@@ -32,12 +40,20 @@
       "created_at": "2026-12-19T08:28:08.033854+00:00"
     },
     {
-      "id": null,
+      "id": "471b4940-497c-4e3e-95ee-a4ccffedde22",
       "name": "リストバンド",
       "checked": false,
       "status": "active",
       "sort_order": 22,
-      "created_at": null
+      "created_at": "2026-12-19T12:26:09.397608+00:00"
+    },
+    {
+      "id": "31a94a69-0360-4055-abb8-efeff3d68b40",
+      "name": "牛乳3つ",
+      "checked": false,
+      "status": "active",
+      "sort_order": 23,
+      "created_at": "2026-12-19T12:33:30.354693+00:00"
     }
   ]
 }
