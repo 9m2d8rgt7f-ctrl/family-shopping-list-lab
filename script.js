@@ -92,10 +92,7 @@ function initialize() {
   el.complete.hidden = true;
   el.clearCompleted.hidden = true;
   el.add.hidden = true;
-  el.navButtons.forEach(button => {
-    if (button.dataset.screen !== "shopping") button.hidden = true;
-    else button.classList.add("is-active");
-  });
+  document.querySelector(".bottom-nav").hidden = true;
   el.refresh.addEventListener("click", loadItems);
   loadItems();
 }
