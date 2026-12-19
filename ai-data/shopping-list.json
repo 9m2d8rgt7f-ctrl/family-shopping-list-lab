@@ -2,7 +2,7 @@
   "read_only": true,
   "source": "Supabase ai-shopping-list Edge Function",
   "source_url": "https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/ai-shopping-list?list=035d1943-3697-4446-a2f7-92006dff1cbe",
-  "fetched_at": "2026-12-19T12:33:30.769Z",
+  "fetched_at": "2026-12-19T12:36:48.457Z",
   "count": 3,
   "items": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "id": "31a94a69-0360-4055-abb8-efeff3d68b40",
-      "name": "牛乳2つ",
+      "name": "牛乳3つ",
       "checked": false,
       "status": "active",
       "sort_order": 23,
