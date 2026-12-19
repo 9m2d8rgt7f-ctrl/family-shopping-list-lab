@@ -7,7 +7,7 @@ create table if not exists public.ai_shopping_update_requests (
   applied_at timestamptz not null default now()
 );
 
-revoke all on public.ai_shopping_update_requests from anon, authenticated;
+revoke all on public.ai_shopping_update_requests from public, anon, authenticated;
 
 create or replace function public.apply_ai_shopping_list_update(
   p_list_id uuid,
@@ -18,7 +18,7 @@ create or replace function public.apply_ai_shopping_list_update(
 returns jsonb
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 declare
   v_header_key text;
