@@ -1,6 +1,6 @@
 const GITHUB_LIST_URL = "https://raw.githubusercontent.com/9m2d8rgt7f-ctrl/family-shopping-list-lab/main/ai-data/shopping-list.json";
 
-const state = { items: [] };
+const state = { items: [], screen: "shopping" };
 const el = {
   title: document.querySelector("#page-title"),
   refresh: document.querySelector("#refresh-button"),
@@ -18,17 +18,11 @@ const el = {
   navButtons: [...document.querySelectorAll(".nav-button")]
 };
 
-const sourceStatus = document.createElement("p");
-sourceStatus.className = "helper-text";
-sourceStatus.setAttribute("role", "status");
-sourceStatus.textContent = "GitHubのリストを読み込んでいます…";
-el.shoppingScreen.before(sourceStatus);
-
 function showToast(message) {
   el.toast.textContent = message;
   el.toast.classList.add("is-visible");
   window.clearTimeout(showToast.timer);
-  showToast.timer = window.setTimeout(() => el.toast.classList.remove("is-visible"), 3000);
+  showToast.timer = window.setTimeout(() => el.toast.classList.remove("is-visible"), 2600);
 }
 
 function setLoading(loading) {
@@ -36,32 +30,63 @@ function setLoading(loading) {
   el.refresh.disabled = loading;
 }
 
-function makeItemRow(item) {
+function switchScreen(screen) {
+  state.screen = screen;
+  const isShopping = screen === "shopping";
+  el.shoppingScreen.hidden = !isShopping;
+  el.entryScreen.hidden = isShopping;
+  el.refresh.hidden = !isShopping;
+  el.title.textContent = isShopping ? "買い物リスト" : "リスト登録";
+  el.navButtons.forEach(button => {
+    const active = button.dataset.screen === screen;
+    button.classList.toggle("is-active", active);
+    if (active) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+}
+
+function makeItemRow(item, completed = false) {
   const li = document.createElement("li");
   li.className = "item-row";
+
+  if (!completed) {
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "item-check";
+    checkbox.checked = item.checked;
+    checkbox.disabled = true;
+    checkbox.setAttribute("aria-label", item.name + "をカゴに入れた");
+    li.append(checkbox);
+  }
+
   const name = document.createElement("span");
   name.className = "item-name";
   name.textContent = item.name;
   li.append(name);
+
+  const action = document.createElement("button");
+  action.type = "button";
+  action.className = completed ? "icon-button restore-button" : "icon-button";
+  action.textContent = completed ? "戻す" : "×";
+  action.disabled = true;
+  action.setAttribute("aria-label", completed ? item.name + "を買うものリストに戻す" : item.name + "を削除");
+  li.append(action);
   return li;
 }
 
 function render() {
   const active = state.items.filter(item => item.status === "active");
   const completed = state.items.filter(item => item.status === "completed");
-  el.activeList.replaceChildren(...active.map(makeItemRow));
-  el.completedList.replaceChildren(...completed.map(makeItemRow));
+  el.activeList.replaceChildren(...active.map(item => makeItemRow(item)));
+  el.completedList.replaceChildren(...completed.map(item => makeItemRow(item, true)));
   el.activeEmpty.hidden = active.length > 0;
   el.completedEmpty.hidden = completed.length > 0;
 }
 
 async function loadItems() {
   setLoading(true);
-  sourceStatus.textContent = "GitHubのリストを読み込んでいます…";
   try {
-    const response = await fetch(GITHUB_LIST_URL + "?t=" + Date.now(), {
-      cache: "no-store"
-    });
+    const response = await fetch(GITHUB_LIST_URL + "?t=" + Date.now(), { cache: "no-store" });
     if (!response.ok) throw new Error("GitHubからの取得に失敗しました: " + response.status);
     const payload = await response.json();
     if (payload.read_only !== true || !Array.isArray(payload.items) || payload.count !== payload.items.length) {
@@ -71,15 +96,10 @@ async function loadItems() {
       (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0)
     );
     render();
-    const savedAt = payload.fetched_at
-      ? new Date(payload.fetched_at).toLocaleString("ja-JP")
-      : "記録なし";
-    sourceStatus.textContent = "表示元：GitHub ／ 保存日時：" + savedAt + " ／ 読み取り専用";
   } catch (error) {
     console.error(error);
     state.items = [];
     render();
-    sourceStatus.textContent = "GitHubからリストを取得できませんでした。通信状況またはJSONを確認してください。";
     showToast("GitHubのリストを読み込めませんでした。");
   } finally {
     setLoading(false);
@@ -87,13 +107,9 @@ async function loadItems() {
 }
 
 function initialize() {
-  el.title.textContent = "買い物リスト";
-  el.entryScreen.hidden = true;
-  el.complete.hidden = true;
-  el.clearCompleted.hidden = true;
-  el.add.hidden = true;
-  document.querySelector(".bottom-nav").hidden = true;
+  el.navButtons.forEach(button => button.addEventListener("click", () => switchScreen(button.dataset.screen)));
   el.refresh.addEventListener("click", loadItems);
+  switchScreen("shopping");
   loadItems();
 }
 
