@@ -2,8 +2,8 @@
   "read_only": true,
   "source": "Supabase ai-shopping-list Edge Function",
   "source_url": "https://gxfmvcofiksapvfmjnoa.supabase.co/functions/v1/ai-shopping-list?list=035d1943-3697-4446-a2f7-92006dff1cbe",
-  "fetched_at": "2026-12-19T08:27:44.217Z",
-  "count": 5,
+  "fetched_at": "2026-12-19T08:27:52.987Z",
+  "count": 6,
   "items": [
     {
       "id": "59d4215b-70bf-4026-b58c-70606474bdd1",
@@ -44,6 +44,14 @@
       "status": "active",
       "sort_order": 15,
       "created_at": "2026-12-15T14:25:39.21556+00:00"
+    },
+    {
+      "id": "850b9847-7cc2-4489-a334-5ddcc5ab62ff",
+      "name": "サラダ",
+      "checked": false,
+      "status": "active",
+      "sort_order": 16,
+      "created_at": "2026-12-19T08:27:52.317288+00:00"
     }
   ]
 }
