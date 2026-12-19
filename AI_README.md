@@ -50,3 +50,17 @@ AIによる更新は、表示用ファイルを直接書き換えず、`ai-data/
 ## 重要
 
 この文書はAIへの運用指示であり、ChatGPTが毎回GitHubを自動参照することを保証する設定ではない。実際の会話では、GitHub連携が利用可能な画面で対象リポジトリとファイルを明示して取得すること。
+
+## AI更新要求の自動処理
+
+AIが `ai-data/shopping-list-update.json` を `request_status=pending` で更新すると、GitHub Actions の `process-ai-shopping-list-update.yml` が起動し、Supabase Edge Function `process-ai-shopping-list-update` を呼び出す。
+
+処理結果は `ai-data/shopping-list-update-result.json` に記録される。AIはこの結果ファイルを今回GitHubから取得し、次の3項目を確認する。
+
+- `success=true`
+- `database_saved=true`
+- `snapshot_synced=true`
+
+3項目すべてが確認できた場合のみ、更新完了と報告する。結果ファイルが取得できない場合や一部がfalseの場合は、更新完了と報告しない。
+
+この自動処理を有効にするには、Supabase SQL Editorでリポジトリ内の `supabase-ai-shopping-update.sql` を一度実行してRPC関数と受付テーブルを作成する必要がある。
