@@ -1,9 +1,6 @@
 {
-  "success": true,
-  "database_saved": true,
-  "snapshot_synced": true,
-  "duplicate_request": false,
-  "count": 2,
-  "fetched_at": "2026-12-19T12:01:29.920Z",
-  "http_status": 200
+  "success": false,
+  "conflict": true,
+  "error": "The GitHub snapshot changed after the AI read it. No data was changed.",
+  "http_status": 409
 }
